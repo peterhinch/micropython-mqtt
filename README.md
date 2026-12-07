@@ -1431,13 +1431,14 @@ which is very informative about SSL.
 
 # 10. Non-wifi platforms
 
-These include a computer running the Unix build or platforms with a wired
+These comprise platforms with a wired Ethernet connection. For example a PC
+running the Unix build (including Raspberry Pi) or platforms with Wiznet
 Ethernet interface. Potentially any device providing a `socket` interface may be
 employed. The API is identical to the WiFi library (irrelevant configuration
 args such as WiFi credentials will be ignored.)
 
-The library will work under CPython with the exception that TLS is currently
-unsupported.
+The library will work on a PC running CPython with the exception that TLS is
+currently unsupported.
 
 The library is resilient in the face of broker outages. Resilience to LAN
 outages depends on hardware. On a PC if the network cable is unplugged then
@@ -1466,6 +1467,17 @@ print("LAN OK:", nic.ifconfig())
 In the absence of line 2 an alarming error message is output. While it may be
 ignored (!) this prevents it. Ref
 [issue 17242](https://github.com/micropython/micropython/issues/17242).
+
+### Raspberry Pi
+
+The Unix port of MicroPython may be built and run on the Pi. Alternatively a
+pre-built firmware is available [on PyPi](https://pypi.org/project/jonnor-micropython/).
+It may be installed with `pip`, `pipx` or `uv`, or run without installing with
+```bash
+$ uvx --from jonnor-micropython micropython
+```
+As on a PC, `mqtt_as_eth` may be run under MicroPython or, if TLS is not
+required, under CPython.
 
 ### Untested platforms
 
